@@ -10,9 +10,11 @@ import { ImportantLinks } from "@/components/liz/ImportantLinks";
 import { Footer } from "@/components/liz/Footer";
 import { useReveal } from "@/hooks/use-reveal";
 import { Formation2027 } from "@/components/liz/Formation2027";
+import { useHashScroll } from "@/hooks/use-hash-scroll";
 
 const Index = () => {
   useReveal();
+  useHashScroll();
   return (
     <main className="min-h-screen">
       <Header />
