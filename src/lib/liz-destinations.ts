@@ -13,6 +13,7 @@ export const lizDestinations = {
   congress: "https://congresso-entrelacos-2027.lovable.app/",
   professionals: "https://liz-indica.lovable.app/",
   appointment: "https://wa.me/5548996299166?text=Quero%20agendar%20atendimento%20com%20Let%C3%ADcia%20Baccin",
+  appointmentInformation: "https://atendimentolkb.lovable.app",
   app: "https://psicogenealogializ.lovable.app/",
   map: "https://mapadotesouroliz.lovable.app/",
 } as const;

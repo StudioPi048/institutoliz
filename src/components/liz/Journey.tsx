@@ -18,7 +18,7 @@ const stages = [
     name: "A Semente",
     title: "O despertar da sua história",
     text: "Aqui começa tudo. Você é convidado(a) a olhar para sua história familiar com novos olhos. Na Sala de Visitas e no Mapa do Tesouro, você dá o primeiro passo dentro do Instituto Liz.",
-    note: "A oferta “Monte sua árvore comigo!” e o site Mapa do Tesouro são acessos independentes.",
+    note: "Mapa do Tesouro apresenta as informações; “Monte sua árvore comigo!” leva diretamente à oferta na Hotmart.",
     image: seedImg.url,
     smallImage: seedImgSmall.url,
     imageAlt: "Semente sobre o solo, sob luz de janela e fio dourado",
@@ -33,14 +33,14 @@ const stages = [
     name: "O Broto",
     title: "Crescimento com nossas licenciadas",
     text: "O broto representa o cuidado contínuo. Nossas licenciadas oferecem grupos e encontros presenciais para que sua jornada cresça de forma firme, acolhida e em comunidade.",
-    note: "Formação Presencial São Paulo e a rede oficial LIZ Indica são destinos distintos. O formulário de inscrição refere-se a São Paulo.",
+    note: "Formação presencial em São Paulo · turma de 2026. Consulte a página e o formulário para conhecer a turma; a rede LIZ Indica é um acesso separado.",
     image: sproutImg.url,
     smallImage: sproutImgSmall.url,
     imageAlt: "Broto com duas folhas sobre o solo, sob luz de janela",
     links: [
-      { label: "Formação Presencial São Paulo", note: "Página da formação · nova aba", url: "https://presencialliz.lovable.app/" },
-      { label: "Inscrição — São Paulo", note: "Formulário confirmado · nova aba", url: "https://docs.google.com/forms/d/e/1FAIpQLScEuGz_1-IFy9xq1CuHUY0-dwRq2csJrf-9Foh3I_DhQlB1-w/viewform" },
-      { label: "LIZ Indica", note: "Rede oficial de profissionais · nova aba", url: lizDestinations.professionals },
+      { label: "Formação Presencial São Paulo", note: "Turma de 2026 · página da formação · nova aba", url: "https://presencialliz.lovable.app/" },
+      { label: "Consultar formulário da turma", note: "São Paulo · turma de 2026 · nova aba", url: "https://docs.google.com/forms/d/e/1FAIpQLScEuGz_1-IFy9xq1CuHUY0-dwRq2csJrf-9Foh3I_DhQlB1-w/viewform" },
+      { label: "Ver licenciadas", note: "Rede LIZ Indica · nova aba", url: lizDestinations.professionals },
     ],
   },
   {
@@ -66,7 +66,7 @@ const stages = [
     imageAlt: "Conjunto de plantas sobre o solo, unido por um fio dourado",
     links: [
       { label: "Formação 2027", note: "Site oficial · mesma aba", url: formation2027.information },
-      { label: "Atendimento LKB", note: "Rede de atendimento · nova aba", url: "https://atendimentolkb.lovable.app" },
+      { label: "Conhecer os atendimentos", note: "Psicogenealogia e Cabalá · página de modalidades · nova aba", url: lizDestinations.appointmentInformation },
     ],
   },
 ] as const;
@@ -192,7 +192,7 @@ export const Journey = () => {
               {stage.links.map((link) => {
                 const sameTab = link.url === formation2027.information;
                 return (
-                  <a key={link.url} href={link.url} target={sameTab ? undefined : "_blank"} rel={sameTab ? undefined : "noopener noreferrer"} className="liz-journey-link group">
+                  <a key={link.url} href={link.url} target={sameTab ? undefined : "_blank"} rel={sameTab ? undefined : "noopener noreferrer"} className={`liz-journey-link group ${stage.slug === "broto" && link.url.includes("docs.google.com") ? "liz-journey-link-discreet" : ""} ${stage.slug === "broto" && link.url === lizDestinations.professionals ? "liz-journey-link-network" : ""}`}>
                     <span><span className="block font-semibold">{link.label}</span><span className="mt-1 block text-xs font-medium text-deep-foreground/80">{link.note}</span></span>
                     <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                   </a>

@@ -91,7 +91,7 @@
 .liz-hero-actions .liz-button { width: 100%; min-height: 50px; }
 .liz-portrait { order: 2; display: grid; grid-template-rows: auto auto; margin: 0; border-top: 1px solid hsl(var(--gold) / .55); }
 .liz-portrait-frame { aspect-ratio: 4 / 3; }
-.liz-portrait-image { object-position: 50% 20%; animation: portrait-reveal 720ms var(--transition-smooth) both; }
+.liz-portrait-image { object-position: 90% top; animation: portrait-reveal 720ms var(--transition-smooth) both; }
 .liz-portrait-caption { padding: 16px 24px 24px; background: hsl(var(--background)); }
 
 /* Escolhas diretas. */
@@ -119,6 +119,10 @@
 .journey-media-image { animation: journey-reveal 420ms var(--transition-smooth) both; }
 .liz-journey-link { display: flex; min-height: 60px; align-items: center; justify-content: space-between; gap: 16px; border-radius: 7px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); padding: 12px 16px; transition: background 180ms ease-out; }
 .liz-journey-link:hover { background: hsl(var(--deep)); }
+.liz-journey-link-discreet { min-height: 52px; background: hsl(var(--secondary)); color: hsl(var(--deep)); border: 1px solid hsl(var(--deep) / .25); }
+.liz-journey-link-discreet span span:last-child { color: hsl(var(--muted-foreground)); }
+.liz-journey-link-discreet:hover { background: hsl(var(--accent)); }
+.liz-journey-link-network { margin-top: 14px; border-top: 3px solid hsl(var(--gold)); }
 .liz-share-button { display: inline-flex; min-height: 46px; align-items: center; gap: 9px; border-bottom: 1px solid hsl(var(--gold)); padding: 8px 0; font-weight: 700; color: hsl(var(--primary)); }
 .liz-share-button svg { width: 18px; height: 18px; }
 
@@ -131,19 +135,20 @@
 .liz-congress-art { aspect-ratio: 16 / 9; }
 
 /* Biografia e cursos. */
+.liz-home .grid > * { min-width: 0; }
 .liz-bio-portrait { aspect-ratio: 4 / 5; border-bottom: 3px solid hsl(var(--gold)); }
 .liz-bio-details { border-top: 1px solid hsl(var(--deep) / .25); border-bottom: 1px solid hsl(var(--deep) / .25); }
 .liz-bio-details summary { min-height: 56px; padding: 16px 0; cursor: pointer; font-weight: 700; color: hsl(var(--primary)); }
 .liz-bio-details summary::marker { color: hsl(var(--gold)); }
 .liz-bio-details > div { padding-bottom: 20px; }
-.liz-course { display: grid; gap: 20px; border-bottom: 1px solid hsl(var(--deep) / .22); padding: 26px 0; transition: background 180ms ease-out; }
+.liz-course { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 20px; border-bottom: 1px solid hsl(var(--deep) / .22); padding: 26px 0; transition: background 180ms ease-out; }
 .liz-course:hover { background: hsl(var(--background) / .55); }
 .liz-course-art { aspect-ratio: 16 / 9; }
 
 /* Livro verdadeiro e lombadas neutras para estudos sem capa oficial. */
-.liz-book { display: grid; overflow: hidden; }
+.liz-book { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); overflow: hidden; }
 .liz-book-copy { padding: 30px 24px; }
-.liz-book-art { display: block; aspect-ratio: 4 / 1; min-height: 100px; overflow: hidden; background: hsl(var(--deep)); }
+.liz-book-art { display: block; width: 100%; min-width: 0; aspect-ratio: 4 / 1; overflow: hidden; background: hsl(var(--deep)); }
 .study-spine { display: flex; width: 56px; height: 116px; flex-direction: column; align-items: center; justify-content: space-between; border: 1px solid hsl(var(--gold) / .8); border-left: 5px solid hsl(var(--gold)); background: hsl(var(--secondary)); color: hsl(var(--primary)); padding: 12px 6px; }
 .study-spine svg { width: 22px; height: 22px; }
 .study-spine span { font-size: 11px; font-weight: 700; text-transform: uppercase; writing-mode: vertical-rl; }
@@ -160,6 +165,15 @@
 .liz-youtube-art { aspect-ratio: 4 / 5; max-height: 590px; }
 .liz-channel { display: flex; align-items: center; justify-content: space-between; gap: 22px; border-bottom: 1px solid hsl(var(--deep) / .25); padding: 26px 0; }
 .liz-channel:hover { background: hsl(var(--background) / .55); }
+.liz-lessons { display: grid; gap: 28px; }
+.liz-lesson { min-width: 0; border-bottom: 1px solid hsl(var(--deep) / .25); }
+.liz-lesson-link { display: grid; height: 100%; min-width: 0; }
+.liz-lesson-thumbnail { aspect-ratio: 16 / 9; }
+.liz-lesson-copy { padding: 22px 0 26px; }
+.liz-lesson-play { position: absolute; inset: 0; display: flex; width: 56px; height: 56px; margin: auto; align-items: center; justify-content: center; border: 1px solid hsl(var(--deep-foreground) / .65); border-radius: 50%; background: hsl(var(--deep) / .88); color: hsl(var(--deep-foreground)); transition: transform 180ms ease-out; }
+.liz-lesson-link:hover .liz-lesson-play { transform: scale(1.1); }
+.liz-lesson-link:active .liz-lesson-play { transform: scale(.96); }
+.liz-lesson-link:hover .liz-lesson-copy { background: hsl(var(--background) / .55); }
 .liz-directory-groups { display: grid; gap: 28px; }
 .liz-directory-link { display: flex; min-height: 60px; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 2px; transition: background 180ms ease-out; }
 .liz-directory-link:hover { background: hsl(var(--primary) / .6); }
@@ -171,6 +185,7 @@
 @keyframes journey-reveal { from { opacity: .45; clip-path: inset(0 12% 0 0); transform: scale(1.018); } to { opacity: 1; clip-path: inset(0); transform: scale(1); } }
 
 @media (max-width: 359px) {
+  .liz-home h2, .liz-home h3, .liz-path > span { overflow-wrap: anywhere; }
   .liz-header-inner { gap: 7px; padding: 0 10px; }
   .liz-brand .font-display { font-size: 16px; }
   .liz-mobile-formation { font-size: 11px; }
@@ -209,15 +224,20 @@
   .liz-desktop-nav a { font-size: 14px; font-weight: 650; white-space: nowrap; }
   .liz-header-community { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; border-radius: 7px; background: hsl(var(--deep)); color: hsl(var(--deep-foreground)); padding: 0 14px; font-size: 14px; font-weight: 700; }
   .liz-header-community:hover { background: hsl(var(--primary)); }
-  .liz-hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(400px, .92fr); min-height: min(790px, calc(100svh - 72px)); }
-  .liz-hero-copy { grid-column: 2; grid-row: 1; order: initial; border-left: 1px solid hsl(var(--gold) / .5); }
+  .liz-hero-grid { position: relative; grid-template-columns: minmax(0, 1fr); min-height: 760px; }
+  .liz-hero-copy { position: relative; z-index: 1; grid-column: 1; grid-row: 1; order: initial; width: 52%; background: linear-gradient(90deg, hsl(var(--background) / .94), hsl(var(--background) / .68) 72%, transparent); }
   .liz-hero-copy-inner { max-width: 650px; padding: 52px 48px; }
   .liz-hero-title { font-size: clamp(48px, 4.25vw, 68px); }
   .liz-hero-summary { margin-top: 28px; font-size: 18px; }
   .liz-hero-actions { margin-top: 34px; }
-  .liz-portrait { grid-column: 1; grid-row: 1; order: initial; grid-template-rows: minmax(0, 1fr) auto; border-top: 0; }
+  .liz-portrait { position: absolute; inset: 0; order: initial; display: block; border-top: 0; }
   .liz-portrait-frame { aspect-ratio: auto; min-height: 0; }
-  .liz-portrait-caption { padding: 18px 32px; }
+  .liz-portrait-caption { position: absolute; bottom: 0; right: 0; width: 46%; padding: 18px 32px; border-top: 1px solid hsl(var(--gold) / .6); }
+  .liz-lessons { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 40px; row-gap: 24px; }
+  .liz-lesson-featured { grid-row: span 2; }
+  .liz-lesson:not(.liz-lesson-featured) .liz-lesson-link { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 22px; }
+  .liz-lesson:not(.liz-lesson-featured) .liz-lesson-copy { padding-top: 0; }
+  .liz-lesson-featured h3 { font-size: 30px; }
   .liz-pathways-intro { padding: 48px; }
   .liz-pathways-list { padding: 22px 48px; }
   .liz-choice { min-height: 72px; }
@@ -240,6 +260,7 @@
 }
 
 @media (min-width: 1440px) {
+  .liz-hero-grid { min-height: 820px; }
   .liz-hero-copy-inner { padding: 64px 58px; }
   .liz-hero-title { font-size: 68px; }
 }

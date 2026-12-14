@@ -59,7 +59,7 @@ const clubBooks = [
 
 const paths = [
   { title: "Cabalá aplicada à Psicogenealogia", description: "Aprofunde a aplicação prática da Cabalá no cotidiano e na leitura da história familiar.", note: "Requer Psicogenealogia para Todos", url: whatsappMessage("Quero começar pelo pré-requisito Psicogenealogia para Todos para depois cursar Cabalá aplicada à Psicogenealogia."), cta: "Começar pelo pré-requisito", destination: "WhatsApp", icon: ScrollText },
-  { title: "Atendimento com Letícia Baccin", description: "Agende um atendimento individual diretamente pelo WhatsApp.", url: LETICIA_WHATSAPP, cta: "Agendar atendimento", destination: "WhatsApp", icon: MessageCircle },
+  { title: "Atendimento com Letícia Baccin", description: "Agende um atendimento individual diretamente pelo WhatsApp.", url: LETICIA_WHATSAPP, cta: "Agendar pelo WhatsApp", destination: "WhatsApp", icon: MessageCircle },
   { title: "LIZ Indica", description: "Conheça a rede oficial de profissionais formadas no método Liz.", url: lizDestinations.professionals, cta: "Encontrar uma profissional", destination: "site LIZ Indica", icon: Network },
   { title: "Agenda, palestras e congressos", description: "Geovanna atualiza a agenda de cursos, eventos e palestras e informa como se inscrever no próximo congresso.", url: GEOVANNA_WHATSAPP, cta: "Consultar agenda e inscrições", destination: "WhatsApp", icon: CalendarDays },
   { title: "Canal Psicogenealogia Liz", description: "Aulas e conversas gratuitas para compreender sua história familiar.", url: "https://youtube.com/@psicogenealogializ?si=hz8qqaD2TmOb_Q4n", cta: "Assistir no YouTube", destination: "YouTube", icon: Youtube },
@@ -161,12 +161,15 @@ export const ImportantLinks = () => (
             {paths.map((item) => {
               const Icon = item.icon;
               return (
-                <a key={item.title} href={item.url} target="_blank" rel="noopener noreferrer" className="liz-path group">
+                <div key={item.title}>
+                <a href={item.url} target="_blank" rel="noopener noreferrer" className="liz-path group">
                   <span className="flex h-12 w-12 items-center justify-center rounded-md bg-background text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground" aria-hidden="true"><Icon className="h-5 w-5" /></span>
                   <span><span className="block font-display text-xl font-bold text-deep">{item.title}</span>{"note" in item && item.note && <span className="mt-2 block text-xs font-semibold text-primary">{item.note}</span>}</span>
                   <span><span className="block leading-relaxed text-deep/80">{item.description}</span><span className="mt-3 block text-sm font-semibold text-primary">{item.cta}</span><span className="mt-1 block text-xs font-medium text-muted-foreground">Abre no {item.destination} · nova aba</span></span>
                   <ArrowUpRight className="h-5 w-5 shrink-0 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                 </a>
+                {item.url === LETICIA_WHATSAPP && <a href={lizDestinations.appointmentInformation} target="_blank" rel="noopener noreferrer" className="liz-button liz-button-outline mb-6 max-w-full sm:ml-16 sm:max-w-[calc(100%-4rem)]"><span>Conhecer os atendimentos<span className="mt-1 block text-xs font-medium">Psicogenealogia e Cabalá · site · nova aba</span></span><ArrowUpRight aria-hidden="true" /></a>}
+                </div>
               );
             })}
           </div>

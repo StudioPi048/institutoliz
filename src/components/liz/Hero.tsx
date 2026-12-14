@@ -1,5 +1,5 @@
-import leticia from "@/assets/leticia-900.webp.asset.json";
-import leticiaSmall from "@/assets/leticia-480.webp.asset.json";
+import leticia from "@/assets/leticia-mahatma-editorial-1680.webp.asset.json";
+import leticiaSmall from "@/assets/leticia-mahatma-editorial-800.webp.asset.json";
 import { ArrowDownRight, Play } from "lucide-react";
 import { handleImageError } from "@/lib/image-fallback";
 import { recordAction } from "@/lib/action-events";
@@ -33,11 +33,12 @@ export const Hero = () => (
         <div className="liz-portrait-frame relative h-full overflow-hidden">
           <img
             src={leticia.url}
-            srcSet={`${leticiaSmall.url} 480w, ${leticia.url} 900w`}
-            sizes="(min-width: 1440px) 760px, (min-width: 1024px) 54vw, 100vw"
+            srcSet={`${leticiaSmall.url} 800w, ${leticia.url} 1680w`}
+            sizes="(min-width: 1440px) 1440px, 100vw"
             alt="Letícia Kuchockowolec Baccin, fundadora do Instituto Liz"
-            width={900}
-            height={1124}
+            width={1680}
+            height={1128}
+            loading="eager"
             decoding="async"
             onError={handleImageError}
             className="liz-portrait-image absolute inset-0 h-full w-full object-cover"
