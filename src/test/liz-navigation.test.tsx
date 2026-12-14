@@ -1,9 +1,8 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import Index from "@/pages/Index";
 import { formation2027, publicDirectory } from "@/lib/liz-destinations";
 
-vi.mock("@/hooks/use-reveal", () => ({ useReveal: () => undefined }));
 afterEach(cleanup);
 
 describe("Formação 2027 e destinos públicos", () => {
@@ -71,7 +70,7 @@ describe("Formação 2027 e destinos públicos", () => {
 
   it("atualiza o acesso à formação também na última etapa da jornada", () => {
     const { container, getByRole } = render(<Index />);
-    fireEvent.click(getByRole("button", { name: /A Floresta/ }));
+    fireEvent.click(getByRole("tab", { name: /A Floresta/ }));
     expect(container.querySelector(`#jornada a[href="${formation2027.information}"]`)).not.toBeNull();
     expect(container.querySelector('a[href*="formacaopsico.lovable.app"]')).toBeNull();
     expect(container.querySelector('a[href*="hubliz.lovable.app"]')).toBeNull();

@@ -3,8 +3,8 @@ import { MessageCircle, ArrowUpRight } from "lucide-react";
 import { handleImageError } from "@/lib/image-fallback";
 
 export const WelcomeBar = () => (
-  <section className="bg-background py-16 md:py-24">
-    <div className="reveal mx-auto grid max-w-7xl px-6 md:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:px-12">
+  <section className="liz-welcome bg-background py-16 md:py-24">
+    <div className="mx-auto grid max-w-7xl px-6 md:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:px-12">
       <div className="relative min-h-72 overflow-hidden bg-deep md:min-h-96">
         <img
           src={banner}
@@ -15,11 +15,11 @@ export const WelcomeBar = () => (
           onError={handleImageError}
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-deep/28" />
+        <div className="absolute inset-0 bg-deep/[0.28]" />
       </div>
       <div className="flex flex-col justify-center bg-primary px-7 py-10 text-primary-foreground md:px-12 md:py-14">
         <h2 className="font-display text-4xl font-extrabold leading-none md:text-5xl">Sala de Visitas</h2>
-        <p className="mt-5 max-w-[50ch] leading-relaxed text-primary-foreground/78">
+        <p className="mt-5 max-w-[50ch] leading-relaxed text-primary-foreground/[0.78]">
           A porta de entrada gratuita do Instituto Liz: uma comunidade no WhatsApp com conteúdo semanal e os primeiros passos na Psicogenealogia.
         </p>
         <a

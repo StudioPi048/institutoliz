@@ -8,16 +8,15 @@ import { BookBanner } from "@/components/liz/BookBanner";
 import { Ecosystem } from "@/components/liz/Ecosystem";
 import { ImportantLinks } from "@/components/liz/ImportantLinks";
 import { Footer } from "@/components/liz/Footer";
-import { useReveal } from "@/hooks/use-reveal";
 import { Formation2027 } from "@/components/liz/Formation2027";
 import { useHashScroll } from "@/hooks/use-hash-scroll";
 
 const Index = () => {
-  useReveal();
   useHashScroll();
   return (
-    <main className="min-h-screen">
+    <>
       <Header />
+      <main className="liz-home min-h-screen">
       <Hero />
       <WelcomeBar />
       <Formation2027 />
@@ -27,8 +26,9 @@ const Index = () => {
       <BookBanner />
       <YoutubeBanner />
       <Ecosystem />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 };
 

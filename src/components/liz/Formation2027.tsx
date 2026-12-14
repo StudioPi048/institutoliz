@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { formation2027 } from "@/lib/liz-destinations";
 
 export const Formation2027 = () => (
-  <section id="formacao-2027" aria-labelledby="formacao-2027-title" className="bg-deep text-deep-foreground">
+  <section id="formacao-2027" aria-labelledby="formacao-2027-title" className="liz-formation bg-deep text-deep-foreground">
     <div className="mx-auto grid max-w-7xl px-6 py-16 md:px-8 md:py-24 lg:grid-cols-[1.4fr_0.8fr] lg:gap-16 lg:px-12">
       <div className="min-w-0 pb-10 lg:pb-0">
         <h2 id="formacao-2027-title" className="max-w-3xl font-display text-3xl font-extrabold leading-tight tracking-normal md:text-5xl lg:text-6xl">Formação em Psicogenealogia 2027</h2>
@@ -18,12 +18,13 @@ export const Formation2027 = () => (
           { name: "Turma online", url: formation2027.online, description: "Conheça o caminho online." },
           { name: "Turmas presenciais em Portugal", url: formation2027.portugal, description: "Consulte as informações das turmas em Portugal." },
         ].map((item) => (
-          <a key={item.url} href={item.url} className="group flex min-h-36 items-center justify-between gap-5 border-b border-deep/20 py-7 transition-colors last:border-b-0 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:bg-background">
+          <a key={item.url} href={item.url} className="group flex min-h-28 items-center justify-between gap-5 border-b border-deep/20 py-5 transition-colors last:border-b-0 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:bg-background">
             <span className="min-w-0"><span className="block font-display text-xl font-bold leading-snug tracking-normal">{item.name}</span><span className="mt-3 block text-base leading-relaxed text-muted-foreground">{item.description}</span></span>
             <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </a>
         ))}
       </nav>
+      <div className="liz-formation-art" aria-hidden="true" />
     </div>
   </section>
 );

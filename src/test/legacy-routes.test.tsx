@@ -3,7 +3,6 @@ import { act, cleanup, render, renderHook, screen, waitFor } from "@testing-libr
 import App from "@/App";
 import { useHashScroll } from "@/hooks/use-hash-scroll";
 
-vi.mock("@/hooks/use-reveal", () => ({ useReveal: () => undefined }));
 const scrollIntoView = vi.fn();
 
 beforeEach(() => {
@@ -31,6 +30,7 @@ describe("Rotas legadas", () => {
     render(<App />);
     await waitFor(() => expect(window.location.pathname + window.location.hash).toBe("/#ecossistema"));
     expect(screen.getByRole("heading", { name: "Sites do LIZ" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Sites do LIZ" })).toHaveFocus();
     expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "instant", block: "start" });
   });
 

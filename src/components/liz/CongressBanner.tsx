@@ -4,7 +4,7 @@ import { handleImageError } from "@/lib/image-fallback";
 import { lizDestinations } from "@/lib/liz-destinations";
 
 export const CongressBanner = () => (
-  <section id="congresso-2027" aria-labelledby="congresso-title" className="bg-congress-jade py-12 text-congress-ivory md:py-16">
+  <section id="congresso-2027" aria-labelledby="congresso-title" className="liz-congress bg-congress-jade py-12 text-congress-ivory md:py-16">
     <div className="mx-auto grid max-w-7xl px-6 md:px-8 lg:grid-cols-2 lg:px-12">
       <div className="flex min-w-0 flex-col justify-center border border-congress-copper/50 px-6 py-9 md:px-10 md:py-12">
         <p className="text-base font-semibold text-congress-ivory/90">IV Congresso de Psicogenealogia</p>
@@ -17,7 +17,7 @@ export const CongressBanner = () => (
           Conhecer o Congresso 2027
           <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </a>
-        <p className="mt-3 text-sm leading-relaxed text-congress-ivory/85">Informações e contato no site oficial.</p>
+        <p className="mt-3 text-sm leading-relaxed text-congress-ivory/[0.85]">Informações e contato no site oficial.</p>
       </div>
       <figure className="flex min-w-0 items-center overflow-hidden border border-t-0 border-congress-copper/50 lg:border-l-0 lg:border-t">
         <img src={congressArtwork.url} alt="Escultura em jade e cobre com um coração botânico" width={1659} height={948} loading="lazy" onError={handleImageError} className="h-auto w-full object-contain" />
