@@ -287,7 +287,7 @@
 .liz-book > div { display:flex; flex-direction:column; padding-left:24px; padding-right:24px; }
 .liz-book > div > a { min-height:0; aspect-ratio:16/9; border:0; }
 .liz-book > div > a img { width:100%; height:100%; object-fit:contain; }
-.liz-book > div > div { order:-1; border:0; padding:0 0 24px; background:transparent; }
+.liz-book > div > div { order:0; border:0; padding:0 0 24px; background:transparent; }
 .liz-book h2 { margin-top:16px; }
 .liz-book a { margin-top:24px; }
 .liz-youtube > div > div:first-child { min-height:0; aspect-ratio:16/10; }
@@ -325,10 +325,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline:2px so
  .liz-book > div > a { aspect-ratio:2/1; }
 }
 @media (min-width:1024px) {
- .liz-header-grid { grid-template-columns:auto minmax(0,1fr) auto; padding:12px 48px; gap:24px; }
- .liz-shortcuts { grid-column:2; grid-row:1; display:flex; justify-content:flex-end; gap:16px; }
+ .liz-header-grid { grid-template-columns:auto auto minmax(0,1fr); padding:12px 48px; gap:24px; }
+ .liz-shortcuts { grid-column:3; grid-row:1; display:flex; justify-content:flex-end; gap:16px; }
  .liz-shortcuts a { white-space:nowrap; }
- .liz-community { grid-column:3; padding:0 12px; }
+ .liz-community { grid-column:2; padding:0 12px; }
  .liz-hero-grid { grid-template-columns:45% 55%; min-height:650px; }
  .liz-hero-copy { grid-column:2; grid-row:1; padding:48px 40px; }
  .liz-portrait { grid-column:1; grid-row:1; aspect-ratio:auto; }
@@ -386,7 +386,7 @@ a, button, [tabindex] { scroll-margin-top:calc(var(--liz-header-height) + 16px);
  .liz-directory-groups { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .liz-book > div { display:flex; flex-direction:column; }
  .liz-book > div > a { width:100%; }
- .liz-book > div > div { order:-1; padding-bottom:24px; }
+ .liz-book > div > div { order:0; padding-bottom:24px; }
  .liz-bio > div:nth-child(3) > div > div:first-child { display:block; }
  .liz-footer > div > div:first-child { grid-template-columns:minmax(0,1fr); }
  .liz-footer > div > div:first-child > div:last-child { justify-content:flex-start; }
@@ -425,3 +425,6 @@ a, button, [tabindex] { scroll-margin-top:calc(var(--liz-header-height) + 16px);
 @media (min-width:1024px) { .liz-formation-art { width:min(100%,300px); } }
 @media (min-width:768px) { .liz-journey-media { aspect-ratio:4/3; min-height:0; align-self:center; } }
 @container (max-width:767px) { .liz-journey-media { aspect-ratio:4/3; min-height:0; } }
+
+@media (min-width:640px) and (max-width:1023px) { .liz-header-grid { grid-template-columns:minmax(0,1fr) 160px; } }
+@container (min-width:640px) and (max-width:767px) { .liz-header-grid { grid-template-columns:minmax(0,1fr) 160px; } .liz-community span { display:inline; } }

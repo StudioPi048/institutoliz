@@ -21,7 +21,7 @@ export const Formation2027 = () => (
           { name: "Turma online", url: formation2027.online, description: "Conheça o caminho online." },
           { name: "Turmas presenciais em Portugal", url: formation2027.portugal, description: "Consulte as informações das turmas em Portugal." },
         ].map((item) => (
-          <a key={item.url} href={item.url} className="group flex min-h-28 items-center justify-between gap-5 border-b border-deep/20 py-5 transition-colors last:border-b-0 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:bg-background">
+          <a key={item.url} href={item.url} className="group flex min-h-28 items-center justify-between gap-5 border-b border-deep/20 py-5 transition-colors last:border-b-0 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:bg-primary">
             <span className="min-w-0"><span className="block font-display text-xl font-bold leading-snug tracking-normal">{item.name}</span><span className="mt-3 block text-base leading-relaxed text-muted-foreground">{item.description}</span></span>
             <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </a>

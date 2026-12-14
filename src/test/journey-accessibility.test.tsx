@@ -26,6 +26,14 @@ describe("Jornada: navegação de quatro estados", () => {
       expect(tabs.filter(t => t.tabIndex === 0)).toHaveLength(1);
     }
   });
+  it("preserva a rolagem vertical nas abas horizontais", () => {
+    const { getByRole } = render(<Journey />);
+    const tab = getByRole("tab", { name: /A Semente/ });
+    for (const key of ["ArrowUp", "ArrowDown"]) {
+      expect(fireEvent.keyDown(tab, { key })).toBe(true);
+      expect(tab).toHaveAttribute("aria-selected", "true");
+    }
+  });
   it("mantém os oito hrefs e seus targets específicos", () => {
     const { getAllByRole, getByRole } = render(<Journey />);
     const expected = [

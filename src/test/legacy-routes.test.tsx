@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, cleanup, render, renderHook, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
 import App from "@/App";
 import { useHashScroll } from "@/hooks/use-hash-scroll";
 
@@ -45,6 +45,22 @@ describe("Rotas legadas", () => {
 });
 
 describe("Rolagem compartilhada de âncoras", () => {
+  it.each([{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }])("preserva clique modificado %j", (modifier) => {
+    const section = document.createElement("section"); section.id = "ecossistema";
+    const link = document.createElement("a"); link.href = "#ecossistema"; section.append(link); document.body.append(section);
+    window.history.replaceState({}, "", "/#ecossistema"); renderHook(useHashScroll); scrollIntoView.mockClear();
+    fireEvent.click(link, modifier);
+    expect(scrollIntoView).not.toHaveBeenCalled(); section.remove();
+  });
+  it("cancela foco pendente depois de interação de teclado", () => {
+    let pending: FrameRequestCallback;
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => { pending = callback; return 1; });
+    const section = document.createElement("section"); section.id = "ecossistema"; document.body.append(section);
+    window.history.replaceState({}, "", "/#ecossistema"); renderHook(useHashScroll);
+    fireEvent.keyDown(document, { key: "Tab" }); act(() => pending(0));
+    expect(scrollIntoView).not.toHaveBeenCalled(); expect(section).not.toHaveFocus(); section.remove();
+  });
+
   it.each(["ecossistema", "formacao-2027"])("encontra #%s depois da montagem", (id) => {
     const section = document.createElement("section");
     section.id = id;

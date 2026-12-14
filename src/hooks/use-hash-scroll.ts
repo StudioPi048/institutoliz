@@ -4,13 +4,17 @@ export function useHashScroll() {
   useEffect(() => {
     let disposed = false;
     let frame = 0;
+    let interaction = 0;
+    const cancelPending = () => { interaction += 1; cancelAnimationFrame(frame); };
     const scrollToHash = () => {
       const hash = window.location.hash;
+      const revision = interaction;
       if (!hash) return;
       const scroll = () => {
-        if (disposed || window.location.hash !== hash) return;
+        if (disposed || revision !== interaction || window.location.hash !== hash) return;
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
+          if (disposed || revision !== interaction || window.location.hash !== hash) return;
           let id: string;
           try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
           const section = document.getElementById(id);
@@ -25,6 +29,7 @@ export function useHashScroll() {
       else scroll();
     };
     const click = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element ? event.target.closest("a") : null;
       if (link?.getAttribute("href") === window.location.hash) scrollToHash();
     };
@@ -32,6 +37,8 @@ export function useHashScroll() {
     window.addEventListener("hashchange", scrollToHash);
     window.addEventListener("pageshow", scrollToHash);
     document.addEventListener("click", click);
-    return () => { disposed = true; cancelAnimationFrame(frame); window.removeEventListener("hashchange", scrollToHash); window.removeEventListener("pageshow", scrollToHash); document.removeEventListener("click", click); };
+    document.addEventListener("keydown", cancelPending);
+    document.addEventListener("pointerdown", cancelPending);
+    return () => { disposed = true; cancelAnimationFrame(frame); window.removeEventListener("hashchange", scrollToHash); window.removeEventListener("pageshow", scrollToHash); document.removeEventListener("click", click); document.removeEventListener("keydown", cancelPending); document.removeEventListener("pointerdown", cancelPending); };
   }, []);
 }
