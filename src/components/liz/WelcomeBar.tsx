@@ -3,35 +3,18 @@ import { MessageCircle, ArrowUpRight } from "lucide-react";
 import { handleImageError } from "@/lib/image-fallback";
 
 export const WelcomeBar = () => (
-  <section className="liz-welcome bg-background py-16 md:py-24">
-    <div className="mx-auto grid max-w-7xl px-6 md:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:px-12">
-      <div className="relative min-h-72 overflow-hidden bg-deep md:min-h-96">
-        <img
-          src={banner}
-          alt="Sala de Visitas — comunidade Instituto Liz"
-          width={1600}
-          height={600}
-          loading="lazy"
-          onError={handleImageError}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-deep/[0.28]" />
-      </div>
-      <div className="flex flex-col justify-center bg-primary px-7 py-10 text-primary-foreground md:px-12 md:py-14">
-        <h2 className="font-display text-4xl font-extrabold leading-none md:text-5xl">Sala de Visitas</h2>
-        <p className="mt-5 max-w-[50ch] leading-relaxed text-primary-foreground/[0.78]">
-          A porta de entrada gratuita do Instituto Liz: uma comunidade no WhatsApp com conteúdo semanal e os primeiros passos na Psicogenealogia.
-        </p>
-        <a
-          href="https://chat.whatsapp.com/J2xsMF9nqQTBKw1pc28uxG"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8 inline-flex min-h-[52px] w-fit items-center gap-3 rounded-lg bg-background px-5 font-semibold text-deep transition-colors hover:bg-[hsl(var(--gold))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background"
-        >
-          <MessageCircle className="h-5 w-5" />
-          Entrar na comunidade
-          <ArrowUpRight className="h-4 w-4" />
+  <section id="sala-de-visitas" aria-labelledby="sala-title" className="liz-welcome bg-background">
+    <div className="mx-auto grid max-w-7xl px-6 py-16 md:px-8 md:py-24 lg:grid-cols-[0.82fr_1.18fr] lg:px-12">
+      <div className="liz-welcome-copy flex flex-col justify-center bg-primary text-primary-foreground">
+        <MessageCircle className="h-7 w-7 text-gold" aria-hidden="true" />
+        <h2 id="sala-title" className="mt-5 font-display text-4xl font-extrabold leading-tight md:text-5xl">Sala de Visitas</h2>
+        <p className="mt-5 max-w-[50ch] text-lg leading-relaxed text-primary-foreground/85">A porta de entrada gratuita do Instituto Liz: uma comunidade no WhatsApp com conteúdo semanal e os primeiros passos na Psicogenealogia.</p>
+        <a href="https://chat.whatsapp.com/J2xsMF9nqQTBKw1pc28uxG" target="_blank" rel="noopener noreferrer" className="liz-button liz-button-light mt-8 w-fit" aria-label="Entrar na Sala de Visitas pelo WhatsApp — abre em nova aba">
+          Entrar na comunidade<ArrowUpRight aria-hidden="true" />
         </a>
+      </div>
+      <div className="liz-welcome-art relative overflow-hidden bg-deep">
+        <img src={banner} alt="Letícia Baccin em uma conversa individual na Sala de Visitas" width={1600} height={2134} loading="lazy" decoding="async" onError={handleImageError} className="absolute inset-0 h-full w-full object-cover object-center" />
       </div>
     </div>
   </section>

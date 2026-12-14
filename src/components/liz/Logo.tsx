@@ -15,7 +15,7 @@ export const LizLogo = ({ className = "", invert = false }: { className?: string
       <div className={`font-display text-lg font-bold tracking-normal md:text-xl ${invert ? "text-primary-foreground" : "text-deep"}`}>
         Instituto Liz
       </div>
-      <div className={`mt-1.5 text-[9px] font-semibold uppercase tracking-normal ${invert ? "text-primary-foreground/90" : "text-primary/70"}`}>
+      <div className={`mt-1.5 hidden text-[9px] font-semibold uppercase tracking-normal min-[360px]:block ${invert ? "text-primary-foreground/90" : "text-muted-foreground"}`}>
         Psicogenealogia
       </div>
     </div>

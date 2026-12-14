@@ -1,55 +1,99 @@
-import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, render } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { Journey } from "@/components/liz/Journey";
 import { handleImageError } from "@/lib/image-fallback";
-afterEach(cleanup);
-describe("Jornada: navegação de quatro estados", () => {
-  it("inicia na Semente e preserva os dois destinos", () => {
+
+beforeEach(() => window.history.replaceState({}, "", "/"));
+afterEach(() => { cleanup(); vi.restoreAllMocks(); window.history.replaceState({}, "", "/"); });
+
+describe("Jornada editorial compartilhável", () => {
+  it("inicia na Semente, carrega uma imagem e separa oferta, site e comunidade", () => {
     const { getAllByRole, getByRole } = render(<Journey />);
     expect(getAllByRole("tab")).toHaveLength(4);
-    expect(getByRole("tab", { name: /A Semente/ })).toHaveAttribute("aria-selected", "true");
-    expect(Array.from(getByRole("tabpanel").querySelectorAll("a"), a => a.getAttribute("href"))).toEqual([
-      "https://chat.whatsapp.com/J2xsMF9nqQTBKw1pc28uxG", "https://go.hotmart.com/Q104946299G?dp=1",
+    expect(getByRole("tab", { name: "A Semente" })).toHaveAttribute("aria-selected", "true");
+    expect(Array.from(getByRole("tabpanel").querySelectorAll("a"), (a) => a.getAttribute("href"))).toEqual([
+      "https://chat.whatsapp.com/J2xsMF9nqQTBKw1pc28uxG",
+      "https://go.hotmart.com/Q104946299G?dp=1",
+      "https://mapadotesouroliz.lovable.app/",
     ]);
+    expect(getByRole("tabpanel").querySelectorAll("img")).toHaveLength(1);
   });
-  it("percorre as quatro etapas com setas, Home e End sem perder links", () => {
+
+  it("percorre as etapas com setas, Home e End, mantendo foco e fragmento", () => {
     const { getAllByRole, getByRole } = render(<Journey />);
     const tabs = getAllByRole("tab");
-    for (const [key, index] of [["ArrowRight", 1], ["ArrowRight", 2], ["End", 3], ["Home", 0], ["ArrowLeft", 3]] as const) {
-      const selected = tabs.find(t => t.getAttribute("aria-selected") === "true");
+    for (const [key, index, slug] of [["ArrowRight", 1, "broto"], ["ArrowRight", 2, "arvore"], ["End", 3, "floresta"], ["Home", 0, "semente"], ["ArrowLeft", 3, "floresta"]] as const) {
+      const selected = tabs.find((tab) => tab.getAttribute("aria-selected") === "true");
       if (!selected) throw new Error("Aba ativa ausente");
       fireEvent.keyDown(selected, { key });
       expect(tabs[index]).toHaveFocus();
       expect(tabs[index]).toHaveAttribute("aria-selected", "true");
-      expect(getByRole("tabpanel")).toHaveAttribute("id", tabs[index].getAttribute("aria-controls"));
-      expect(getByRole("tabpanel").querySelectorAll("a")).toHaveLength(2);
-      expect(tabs.filter(t => t.tabIndex === 0)).toHaveLength(1);
+      expect(getByRole("tabpanel")).toHaveAttribute("id", `journey-panel-${slug}`);
+      expect(window.location.hash).toBe(`#jornada-${slug}`);
+      expect(tabs.filter((tab) => tab.tabIndex === 0)).toHaveLength(1);
     }
   });
+
+  it("retorna pelo histórico sem trocar os ids estáveis", async () => {
+    const { getByRole } = render(<Journey />);
+    fireEvent.click(getByRole("tab", { name: "O Broto" }));
+    fireEvent.click(getByRole("tab", { name: "A Árvore" }));
+    expect(window.location.hash).toBe("#jornada-arvore");
+    act(() => window.history.back());
+    await waitFor(() => expect(getByRole("tab", { name: "O Broto" })).toHaveAttribute("aria-selected", "true"));
+    expect(window.location.hash).toBe("#jornada-broto");
+    expect(getByRole("tabpanel")).toHaveAttribute("aria-labelledby", "journey-tab-broto");
+  });
+
+  it("abre uma etapa diretamente pelo fragmento", () => {
+    window.history.replaceState({}, "", "/#jornada-floresta");
+    const { getByRole } = render(<Journey />);
+    expect(getByRole("tab", { name: "A Floresta" })).toHaveAttribute("aria-selected", "true");
+    expect(getByRole("tabpanel").querySelectorAll("img")).toHaveLength(1);
+  });
+
   it("preserva a rolagem vertical nas abas horizontais", () => {
     const { getByRole } = render(<Journey />);
-    const tab = getByRole("tab", { name: /A Semente/ });
+    const tab = getByRole("tab", { name: "A Semente" });
     for (const key of ["ArrowUp", "ArrowDown"]) {
       expect(fireEvent.keyDown(tab, { key })).toBe(true);
       expect(tab).toHaveAttribute("aria-selected", "true");
     }
   });
-  it("mantém os oito hrefs e seus targets específicos", () => {
+
+  it("mantém todos os hrefs e distingue São Paulo da rede LIZ Indica", () => {
     const { getAllByRole, getByRole } = render(<Journey />);
     const expected = [
-      ["https://chat.whatsapp.com/J2xsMF9nqQTBKw1pc28uxG", "https://go.hotmart.com/Q104946299G?dp=1"],
-      ["https://presencialliz.lovable.app/", "https://docs.google.com/forms/d/e/1FAIpQLScEuGz_1-IFy9xq1CuHUY0-dwRq2csJrf-9Foh3I_DhQlB1-w/viewform"],
+      ["https://chat.whatsapp.com/J2xsMF9nqQTBKw1pc28uxG", "https://go.hotmart.com/Q104946299G?dp=1", "https://mapadotesouroliz.lovable.app/"],
+      ["https://presencialliz.lovable.app/", "https://docs.google.com/forms/d/e/1FAIpQLScEuGz_1-IFy9xq1CuHUY0-dwRq2csJrf-9Foh3I_DhQlB1-w/viewform", "https://liz-indica.lovable.app/"],
       ["https://psicogenealogializ.lovable.app/", "https://editoraliz.lovable.app/#guia"],
       ["https://formacaoliz2027.lovable.app/", "https://atendimentolkb.lovable.app"],
     ];
-    getAllByRole("tab").forEach((tab, i) => {
+    getAllByRole("tab").forEach((tab, index) => {
       fireEvent.click(tab);
       const links = [...getByRole("tabpanel").querySelectorAll("a")];
-      expect(links.map(a => a.getAttribute("href"))).toEqual(expected[i]);
-      links.forEach((a, j) => expect(a.getAttribute("target")).toBe(i === 3 && j === 0 ? null : "_blank"));
+      expect(links.map((a) => a.getAttribute("href"))).toEqual(expected[index]);
+      links.forEach((a, linkIndex) => expect(a.getAttribute("target")).toBe(index === 3 && linkIndex === 0 ? null : "_blank"));
     });
   });
+
+  it("copia o link com confirmação e telemetria local sem URL", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    const listener = vi.fn();
+    window.addEventListener("liz:action", listener);
+    const { getByRole, findByText } = render(<Journey />);
+    fireEvent.click(getByRole("tab", { name: "O Broto" }));
+    fireEvent.click(getByRole("button", { name: "Compartilhar etapa" }));
+    expect(await findByText("Link da etapa copiado.")).toBeInTheDocument();
+    expect(writeText).toHaveBeenCalledWith("http://localhost:3000/#jornada-broto");
+    const detail = listener.mock.calls.at(-1)?.[0].detail;
+    expect(detail).toEqual({ action: "copy_link", placement: "journey", destinationId: "jornada", stage: "broto" });
+    expect(JSON.stringify(detail)).not.toContain("http");
+    window.removeEventListener("liz:action", listener);
+  });
 });
+
 it("mantém as dimensões do logo quando a imagem falha", () => {
   const img = document.createElement("img");
   img.width = 44; img.height = 44;

@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         display: ['Anybody', 'system-ui', 'sans-serif'],
         body: ['"Public Sans"', 'system-ui', 'sans-serif'],
+        editorial: ['Georgia', '"Times New Roman"', 'serif'],
       },
       colors: {
         "congress-jade": "hsl(var(--congress-jade))",
@@ -31,6 +32,7 @@ export default {
           foreground: "hsl(var(--primary-foreground))",
           glow: "hsl(var(--primary-glow))",
         },
+        gold: "hsl(var(--gold))",
         deep: {
           DEFAULT: "hsl(var(--deep))",
           foreground: "hsl(var(--deep-foreground))",

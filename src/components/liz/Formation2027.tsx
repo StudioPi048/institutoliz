@@ -1,35 +1,32 @@
 import formationSmall from "@/assets/formacao-caderno-480.webp.asset.json";
 import formationLarge from "@/assets/formacao-caderno-960.webp.asset.json";
+import { ArrowUpRight } from "lucide-react";
 import { handleImageError } from "@/lib/image-fallback";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { formation2027 } from "@/lib/liz-destinations";
 
 export const Formation2027 = () => (
   <section id="formacao-2027" aria-labelledby="formacao-2027-title" className="liz-formation bg-deep text-deep-foreground">
-    <div className="mx-auto grid max-w-7xl px-6 py-16 md:px-8 md:py-24 lg:grid-cols-[1.4fr_0.8fr] lg:gap-16 lg:px-12">
-      <div className="min-w-0 pb-10 lg:pb-0">
-        <h2 id="formacao-2027-title" className="max-w-3xl font-display text-3xl font-extrabold leading-tight tracking-normal md:text-5xl lg:text-6xl">Formação em Psicogenealogia 2027</h2>
-        <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-deep-foreground/90">Uma formação dedicada à leitura das histórias familiares e ao genossociograma, com caminhos online e presenciais em Portugal.</p>
-        <Button asChild variant="secondary" size="lg" className="mt-8 h-auto min-h-14 w-full justify-between gap-4 whitespace-normal rounded-lg px-5 py-4 text-left text-base font-semibold active:bg-background sm:w-fit">
-          <a href={formation2027.information}>Conhecer a Formação 2027<ArrowRight aria-hidden="true" /></a>
-        </Button>
-        <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-deep-foreground/80">Consulte o site da formação para detalhes, valores e calendário.</p>
+    <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24 lg:px-12">
+      <div className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+        <figure className="liz-formation-art">
+          <img src={formationLarge.url} srcSet={`${formationSmall.url} 480w, ${formationLarge.url} 960w`} sizes="(min-width: 1024px) 42vw, calc(100vw - 48px)" width={960} height={720} loading="lazy" decoding="async" onError={handleImageError} alt="Caderno aberto com um genossociograma, iluminado pela janela" className="h-full w-full object-cover" />
+        </figure>
+        <div className="min-w-0">
+          <p className="liz-editorial-kicker text-gold">Formação profissional</p>
+          <h2 id="formacao-2027-title" className="mt-4 font-display text-3xl font-extrabold leading-tight md:text-5xl">Formação em Psicogenealogia 2027</h2>
+          <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-deep-foreground/85">Uma formação dedicada à leitura das histórias familiares e ao genossociograma, com caminhos online e presenciais em Portugal.</p>
+          <div className="mt-8 grid border-t border-deep-foreground/30 sm:grid-cols-2">
+            <a href={formation2027.online} className="liz-formation-link group sm:border-r">
+              <span><strong className="block font-display text-2xl">Turma online</strong><span className="mt-2 block text-sm text-deep-foreground/80">Conheça o caminho online.</span></span><ArrowUpRight aria-hidden="true" />
+            </a>
+            <a href={formation2027.portugal} className="liz-formation-link group">
+              <span><strong className="block font-display text-2xl">Turmas presenciais em Portugal</strong><span className="mt-2 block text-sm text-deep-foreground/80">Informações das turmas em Portugal.</span></span><ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+          <a href={formation2027.information} className="liz-button liz-button-light mt-7">Conhecer a Formação 2027<ArrowUpRight aria-hidden="true" /></a>
+          <p className="mt-4 text-sm leading-relaxed text-deep-foreground/75">Detalhes, valores e calendário nos sites oficiais da formação. A navegação segue na mesma aba.</p>
+        </div>
       </div>
-      <nav aria-label="Turmas da Formação 2027" className="min-w-0 border-t border-deep-foreground/25 bg-secondary px-6 text-secondary-foreground lg:border-t-0">
-        {[
-          { name: "Turma online", url: formation2027.online, description: "Conheça o caminho online." },
-          { name: "Turmas presenciais em Portugal", url: formation2027.portugal, description: "Consulte as informações das turmas em Portugal." },
-        ].map((item) => (
-          <a key={item.url} href={item.url} className="group flex min-h-28 items-center justify-between gap-5 border-b border-deep/20 py-5 transition-colors last:border-b-0 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:bg-primary">
-            <span className="min-w-0"><span className="block font-display text-xl font-bold leading-snug tracking-normal">{item.name}</span><span className="mt-3 block text-base leading-relaxed text-muted-foreground">{item.description}</span></span>
-            <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </a>
-        ))}
-      </nav>
-      <figure className="liz-formation-art">
-        <img src={formationLarge.url} srcSet={`${formationSmall.url} 480w, ${formationLarge.url} 960w`} sizes="(min-width: 1280px) 300px, (min-width: 1024px) 24vw, (min-width: 640px) 360px, calc(100vw - 48px)" width={960} height={720} loading="lazy" decoding="async" onError={handleImageError} alt="Caderno aberto com um genossociograma, iluminado pela janela" className="h-full w-full object-contain" />
-      </figure>
     </div>
   </section>
 );

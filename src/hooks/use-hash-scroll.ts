@@ -17,6 +17,7 @@ export function useHashScroll() {
           if (disposed || revision !== interaction || window.location.hash !== hash) return;
           let id: string;
           try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+          if (/^jornada-(semente|broto|arvore|floresta)$/.test(id)) id = "jornada";
           const section = document.getElementById(id);
           if (!section) return;
           section.scrollIntoView({ behavior: "instant", block: "start" });
