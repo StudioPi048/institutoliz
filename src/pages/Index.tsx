@@ -9,6 +9,7 @@ import { Ecosystem } from "@/components/liz/Ecosystem";
 import { ImportantLinks } from "@/components/liz/ImportantLinks";
 import { Footer } from "@/components/liz/Footer";
 import { useReveal } from "@/hooks/use-reveal";
+import { Formation2027 } from "@/components/liz/Formation2027";
 
 const Index = () => {
   useReveal();
@@ -17,6 +18,7 @@ const Index = () => {
       <Header />
       <Hero />
       <WelcomeBar />
+      <Formation2027 />
       <CongressBanner />
       <ImportantLinks />
       <Journey />

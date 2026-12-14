@@ -1,12 +1,13 @@
 import { LizLogo } from "./Logo";
 import { ArrowUpRight, Instagram, Mail, MessageCircle, Youtube } from "lucide-react";
+import { formation2027, lizDestinations } from "@/lib/liz-destinations";
 
 const links = [
   { label: "Sala de Visitas", url: "https://chat.whatsapp.com/J2xsMF9nqQTBKw1pc28uxG" },
-  { label: "Formação 2026", url: "https://formacaopsico.lovable.app/" },
-  { label: "Editora Liz", url: "https://editoraliz.lovable.app/#guia" },
-  { label: "Atendimento", url: "https://wa.me/5548996299166?text=Quero%20agendar%20atendimento%20com%20Let%C3%ADcia%20Baccin" },
-  { label: "Hub de Links", url: "https://hubliz.lovable.app/" },
+  { label: "Formação 2027", url: formation2027.anchor },
+  { label: "Editora Liz", url: lizDestinations.publisher },
+  { label: "Atendimento", url: lizDestinations.appointment },
+  { label: "Sites do LIZ", url: lizDestinations.directory },
 ];
 
 export const Footer = () => (
@@ -25,7 +26,7 @@ export const Footer = () => (
 
         <nav aria-label="Links do rodapé" className="border-t border-primary-foreground/18">
           {links.map((link) => (
-            <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between border-b border-primary-foreground/18 py-3.5 text-sm text-primary-foreground/74 transition-colors hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground">
+            <a key={link.url} href={link.url} target={link.url.includes("whatsapp.com") || link.url.includes("wa.me/") ? "_blank" : undefined} rel={link.url.includes("whatsapp.com") || link.url.includes("wa.me/") ? "noopener noreferrer" : undefined} className="group flex min-h-12 items-center justify-between gap-4 border-b border-primary-foreground/18 py-3.5 text-base text-primary-foreground/90 transition-colors hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground active:bg-primary/30">
               {link.label}
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>

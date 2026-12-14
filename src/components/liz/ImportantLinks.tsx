@@ -6,7 +6,6 @@ import {
   Building2,
   CalendarDays,
   Clock3,
-  GraduationCap,
   Mail,
   MessageCircle,
   Network,
@@ -36,17 +35,6 @@ const whatsappMessage = (message: string) =>
   ANAPAULA_WHATSAPP + "?text=" + encodeURIComponent(message);
 
 const courses = [
-  {
-    title: "Formação em Psicogenealogia",
-    description: "Formação completa para compreender o inconsciente familiar e aplicar a leitura do genossociograma.",
-    workload: "25h de encontros ao vivo publicados",
-    detail: "Carga horária completa confirmada antes da matrícula · acesso vitalício",
-    url: "https://formacaopsico.lovable.app/",
-    cta: "Conhecer a formação",
-    destination: "Abrir página da formação",
-    icon: GraduationCap,
-    image: leticiaPortraitImg,
-  },
   {
     title: "Psicogenealogia para Todos",
     description: "O ponto de partida para conhecer a própria história e os padrões herdados da família.",
@@ -203,9 +191,9 @@ export const ImportantLinks = () => (
       </div>
     </div>
 
-    <div className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28 lg:px-12">
+    <div id="cursos" className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28 lg:px-12">
       <div className="reveal grid gap-10 xl:grid-cols-[0.34fr_1fr]">
-        <h2 className="font-display text-4xl font-extrabold leading-none text-deep md:text-6xl">Cursos para diferentes profundidades.</h2>
+        <h2 className="min-w-0 font-display text-3xl font-extrabold leading-none text-deep sm:text-4xl md:text-6xl">Cursos para diferentes profundidades.</h2>
         <div className="border-t border-deep/20">
           {courses.map((course) => {
             const Icon = course.icon;

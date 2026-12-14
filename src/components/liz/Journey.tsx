@@ -5,6 +5,7 @@ import seedImg from "@/assets/jornada-semente.webp";
 import sproutImg from "@/assets/jornada-arvore.webp";
 import treeImg from "@/assets/livros.webp";
 import forestImg from "@/assets/aula.webp";
+import { formation2027 } from "@/lib/liz-destinations";
 
 const stages = [
   {
@@ -43,7 +44,7 @@ const stages = [
     text: "A floresta é a comunidade de profissionais formados que atendem, ensinam e cuidam. Aqui você se forma como terapeuta e integra a rede de atendimento LKB.",
     image: forestImg,
     links: [
-      { label: "Formação 2026", url: "https://formacaopsico.lovable.app/" },
+      { label: "Formação 2027", url: formation2027.information },
       { label: "Atendimento LKB", url: "https://atendimentolkb.lovable.app" },
     ],
   },
@@ -93,7 +94,7 @@ export const Journey = () => {
                 <p className="mt-5 leading-relaxed text-deep/68">{stage.text}</p>
                 <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2">
                   {stage.links.map((link) => (
-                    <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-[52px] items-center gap-3 rounded-lg bg-primary px-4 font-semibold text-primary-foreground transition-colors hover:bg-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                    <a key={link.url} href={link.url} target={link.url === formation2027.information ? undefined : "_blank"} rel={link.url === formation2027.information ? undefined : "noopener noreferrer"} className="group inline-flex min-h-[52px] items-center gap-3 rounded-lg bg-primary px-4 font-semibold text-primary-foreground transition-colors hover:bg-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                       <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary-foreground/14" aria-hidden="true"><ExternalLink className="h-4 w-4" /></span>
                       {link.label}
                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

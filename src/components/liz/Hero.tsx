@@ -4,9 +4,9 @@ import { ArrowDownRight, Play } from "lucide-react";
 import { handleImageError } from "@/lib/image-fallback";
 
 export const Hero = () => (
-  <section id="top" className="relative pt-[76px]">
+  <section id="top" className="relative pt-[var(--liz-header-height)]">
     <div className="mx-auto grid min-h-[calc(100svh-76px)] max-w-[1600px] lg:grid-cols-[1.02fr_0.98fr]">
-      <div className="relative min-h-[54svh] overflow-hidden bg-secondary lg:min-h-0">
+      <div className="relative min-h-[54svh] min-w-0 overflow-hidden bg-secondary lg:min-h-0">
         <img
           src={leticia}
           alt="Letícia Kuchockowolec Baccin, fundadora do Instituto Liz"
@@ -25,14 +25,14 @@ export const Hero = () => (
         </div>
       </div>
 
-      <div className="relative flex bg-background px-6 py-14 md:px-12 md:py-20 lg:items-center lg:px-16 xl:px-24">
+      <div className="relative flex min-w-0 bg-background px-6 py-14 md:px-12 md:py-20 lg:items-center lg:px-16 xl:px-24">
         <div className="relation-axis-vertical absolute left-0 top-0 hidden h-full w-px bg-deep/12 lg:block" aria-hidden="true" />
         <div className="absolute right-8 top-0 hidden h-32 w-px bg-[hsl(var(--gold))] md:block">
           <span className="absolute -bottom-1 -left-1 block h-2 w-2 rotate-45 bg-[hsl(var(--gold))]" />
         </div>
 
-        <div className="max-w-2xl">
-          <h1 className="font-display text-[clamp(3rem,6vw,5.8rem)] font-extrabold leading-[0.96] text-deep">
+        <div className="min-w-0 max-w-2xl">
+          <h1 className="font-display text-3xl font-extrabold leading-[0.96] text-deep min-[390px]:text-4xl sm:text-5xl lg:text-4xl xl:text-6xl">
             Toda história deixa marcas.
             <span className="mt-2 block text-primary">Compreendê-las abre caminhos.</span>
           </h1>
