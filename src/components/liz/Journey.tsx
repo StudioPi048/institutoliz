@@ -71,7 +71,7 @@ const stages = [
   },
 ] as const;
 
-const indexFromHash = () => stages.findIndex((stage) => window.location.hash === `#jornada-${stage.slug}`);
+const indexFromHash = () => window.location.hash === "#jornada" ? 0 : stages.findIndex((stage) => window.location.hash === `#jornada-${stage.slug}`);
 
 export const Journey = () => {
   const [active, setActive] = useState(() => Math.max(0, indexFromHash()));
@@ -135,6 +135,7 @@ export const Journey = () => {
 
   const share = async () => {
     const url = new URL(window.location.href);
+    url.search = "";
     url.hash = `jornada-${stage.slug}`;
     if (typeof navigator.share === "function") {
       try {

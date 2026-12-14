@@ -52,6 +52,38 @@ describe("Jornada editorial compartilhável", () => {
     expect(getByRole("tabpanel").querySelectorAll("img")).toHaveLength(1);
   });
 
+  it("volta de Broto para Semente no fragmento genérico da Jornada", async () => {
+    window.history.replaceState({}, "", "/#jornada");
+    const { getByRole } = render(<Journey />);
+    fireEvent.click(getByRole("tab", { name: "O Broto" }));
+    act(() => window.history.back());
+    await waitFor(() => expect(getByRole("tab", { name: "A Semente" })).toHaveAttribute("aria-selected", "true"));
+    expect(window.location.hash).toBe("#jornada");
+  });
+
+  it("remove os parâmetros apenas do link copiado da etapa", async () => {
+    window.history.replaceState({}, "", "/?origem=visitante#jornada-broto");
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    const { getByRole, findByText } = render(<Journey />);
+    fireEvent.click(getByRole("button", { name: "Compartilhar etapa" }));
+    expect(await findByText("Link da etapa copiado.")).toBeInTheDocument();
+    expect(writeText).toHaveBeenCalledWith("http://localhost:3000/#jornada-broto");
+    expect(window.location.search).toBe("?origem=visitante");
+  });
+
+  it("remove os parâmetros apenas do compartilhamento nativo", async () => {
+    window.history.replaceState({}, "", "/?origem=visitante#jornada-arvore");
+    const share = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "share", { configurable: true, value: share });
+    const { getByRole, findByText } = render(<Journey />);
+    fireEvent.click(getByRole("button", { name: "Compartilhar etapa" }));
+    expect(await findByText("Etapa compartilhada.")).toBeInTheDocument();
+    expect(share).toHaveBeenCalledWith({ title: "A Árvore — Jornada Liz", url: "http://localhost:3000/#jornada-arvore" });
+    expect(window.location.search).toBe("?origem=visitante");
+    delete (navigator as Navigator & { share?: unknown }).share;
+  });
+
   it("preserva a rolagem vertical nas abas horizontais", () => {
     const { getByRole } = render(<Journey />);
     const tab = getByRole("tab", { name: "A Semente" });

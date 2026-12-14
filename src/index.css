@@ -47,7 +47,8 @@
   p { text-wrap: pretty; }
   a, button { -webkit-tap-highlight-color: transparent; }
   a, button, summary, [tabindex] { scroll-margin-top: calc(var(--liz-header-height) + 16px); }
-  a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid currentColor !important; outline-offset: 4px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid hsl(var(--deep)) !important; outline-offset: 3px; box-shadow: 0 0 0 3px hsl(var(--background)), 0 0 0 6px hsl(var(--deep)), 0 0 0 9px hsl(var(--background)) !important; }
+  .liz-book-art:focus-visible { outline-offset: -6px; box-shadow: inset 0 0 0 3px hsl(var(--background)), inset 0 0 0 6px hsl(var(--deep)) !important; }
   ::selection { background: hsl(var(--gold) / 0.42); color: hsl(var(--deep)); }
 }
 
@@ -177,7 +178,11 @@
 .liz-directory-groups { display: grid; gap: 28px; }
 .liz-directory-link { display: flex; min-height: 60px; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 2px; transition: background 180ms ease-out; }
 .liz-directory-link:hover { background: hsl(var(--primary) / .6); }
-.liz-directory-description { display: none; }
+.liz-directory-description { display: block; }
+.liz-directory-index { display: grid; gap: 4px; margin-bottom: 4px; }
+.liz-directory-index a { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 4px; border-bottom: 1px solid hsl(var(--deep-foreground) / .3); font-weight: 600; font-size: 14px; }
+.liz-directory-index a:hover { background: hsl(var(--primary)); }
+.liz-directory-group { scroll-margin-top: calc(var(--liz-header-height) + 16px); }
 .liz-footer a { min-height: 44px; }
 
 @keyframes portrait-reveal { from { opacity: .72; clip-path: inset(0 0 16% 0); transform: scale(1.025); } to { opacity: 1; clip-path: inset(0); transform: scale(1); } }
@@ -188,6 +193,7 @@
   .liz-home h2, .liz-home h3, .liz-path > span { overflow-wrap: anywhere; }
   .liz-header-inner { gap: 7px; padding: 0 10px; }
   .liz-brand .font-display { font-size: 16px; }
+  .liz-brand > div { gap: 6px; }
   .liz-mobile-formation { font-size: 11px; }
   .liz-hero-copy-inner { padding: 18px 16px 20px; }
   .liz-hero-title { font-size: 30px; }
@@ -256,6 +262,7 @@
   .liz-path > span:nth-child(3) { grid-column: auto; }
   .liz-welcome-art { aspect-ratio: auto; max-height: none; min-height: 540px; }
   .liz-directory-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+  .liz-directory-index { display: none; }
   .liz-directory-link { min-height: 84px; }
 }
 

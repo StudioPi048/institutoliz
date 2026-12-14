@@ -57,6 +57,19 @@ describe("Fluxos da abertura editorial", () => {
     expect(trigger).toHaveFocus();
   });
 
+  it("oferece Editora e Atendimento no menu e índice acionável dos três grupos", () => {
+    const { getByRole, container } = render(<Index />);
+    expect(container.querySelector(".liz-mobile-formation")).toHaveTextContent("Formação 2027");
+    expect(container.querySelector(".liz-mobile-formation")).toHaveAttribute("aria-label", "Formação 2027 em Psicogenealogia");
+    fireEvent.click(getByRole("button", { name: "Abrir menu" }));
+    const menu = getByRole("navigation", { name: "Menu móvel" });
+    expect(menu.querySelector('a[href="https://editoraliz.lovable.app/#catalogo"]')).toHaveTextContent("Editora Liz");
+    expect(menu.querySelector('a[href="#outros-caminhos"]')).toHaveTextContent("Atendimento");
+    const index = container.querySelector(".liz-directory-index");
+    expect(index?.querySelectorAll("a")).toHaveLength(3);
+    index?.querySelectorAll("a").forEach((link) => expect(container.querySelector(link.getAttribute("href")!)).not.toBeNull());
+  });
+
   it("emite apenas payload enumerado no CTA principal", () => {
     const listener = vi.fn();
     window.addEventListener("liz:action", listener);

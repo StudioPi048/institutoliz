@@ -46,7 +46,7 @@ describe("Formação 2027 e destinos públicos", () => {
 
   it("mantém a ordem e os destinos exatos do diretório", () => {
     const { container } = render(<Index />);
-    expect(Array.from(container.querySelectorAll("#ecossistema a"), (a) => a.getAttribute("href"))).toEqual([
+    expect(Array.from(container.querySelectorAll("#ecossistema .liz-directory-group a"), (a) => a.getAttribute("href"))).toEqual([
       "#formacao-2027", "#cursos", "https://hotmart.com/club/instituto-liz",
       "https://editoraliz.lovable.app/#catalogo", "https://congresso-entrelacos-2027.lovable.app/",
       "https://liz-indica.lovable.app/",
