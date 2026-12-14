@@ -417,3 +417,11 @@ a, button, [tabindex] { scroll-margin-top:calc(var(--liz-header-height) + 16px);
 .liz-bio .liz-course h3 span { overflow-wrap:anywhere; }
 @media (min-width:1024px) { .liz-home #top > .liz-hero-grid { padding-left:48px; padding-right:48px; } }
 @container (max-width:1023px) { .liz-home #top > .liz-hero-grid { padding-left:0; padding-right:0; } }
+
+/* Production artwork keeps its full 4:3 composition without displacing actions. */
+.liz-formation-art { width:min(100%, 360px); max-height:none; aspect-ratio:4/3; justify-self:center; overflow:hidden; background:hsl(var(--secondary)); }
+.liz-journey-media { aspect-ratio:4/3; background:hsl(var(--secondary)); }
+.liz-journey-media img { object-fit:contain; }
+@media (min-width:1024px) { .liz-formation-art { width:min(100%,300px); } }
+@media (min-width:768px) { .liz-journey-media { aspect-ratio:4/3; min-height:0; align-self:center; } }
+@container (max-width:767px) { .liz-journey-media { aspect-ratio:4/3; min-height:0; } }

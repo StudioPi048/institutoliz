@@ -1,3 +1,6 @@
+import formationSmall from "@/assets/formacao-caderno-480.webp.asset.json";
+import formationLarge from "@/assets/formacao-caderno-960.webp.asset.json";
+import { handleImageError } from "@/lib/image-fallback";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formation2027 } from "@/lib/liz-destinations";
@@ -24,7 +27,9 @@ export const Formation2027 = () => (
           </a>
         ))}
       </nav>
-      <div className="liz-formation-art" aria-hidden="true" />
+      <figure className="liz-formation-art">
+        <img src={formationLarge.url} srcSet={`${formationSmall.url} 480w, ${formationLarge.url} 960w`} sizes="(min-width: 1280px) 300px, (min-width: 1024px) 24vw, (min-width: 640px) 360px, calc(100vw - 48px)" width={960} height={720} loading="lazy" decoding="async" onError={handleImageError} alt="Caderno aberto com um genossociograma, iluminado pela janela" className="h-full w-full object-contain" />
+      </figure>
     </div>
   </section>
 );

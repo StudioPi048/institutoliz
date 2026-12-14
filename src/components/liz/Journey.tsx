@@ -1,10 +1,14 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { handleImageError } from "@/lib/image-fallback";
-import seedImg from "@/assets/jornada-semente.webp";
-import sproutImg from "@/assets/jornada-arvore.webp";
-import treeImg from "@/assets/livros.webp";
-import forestImg from "@/assets/aula.webp";
+import seedImg from "@/assets/jornada-semente-960.webp.asset.json";
+import seedImgSmall from "@/assets/jornada-semente-480.webp.asset.json";
+import sproutImg from "@/assets/jornada-broto-960.webp.asset.json";
+import sproutImgSmall from "@/assets/jornada-broto-480.webp.asset.json";
+import treeImg from "@/assets/jornada-arvore-960.webp.asset.json";
+import treeImgSmall from "@/assets/jornada-arvore-480.webp.asset.json";
+import forestImg from "@/assets/jornada-floresta-960.webp.asset.json";
+import forestImgSmall from "@/assets/jornada-floresta-480.webp.asset.json";
 import { Button } from "@/components/ui/button";
 import { formation2027 } from "@/lib/liz-destinations";
 
@@ -13,7 +17,9 @@ const stages = [
     name: "A Semente",
     title: "O despertar da sua história",
     text: "Aqui começa tudo. Você é convidado(a) a olhar para sua história familiar com novos olhos. Na Sala de Visitas e no Mapa do Tesouro, você dá o primeiro passo dentro do Instituto Liz.",
-    image: seedImg,
+    image: seedImg.url,
+    smallImage: seedImgSmall.url,
+    imageAlt: "Semente sobre o solo, sob luz de janela e fio dourado",
     links: [
       { label: "Sala de Visitas", url: "https://chat.whatsapp.com/J2xsMF9nqQTBKw1pc28uxG" },
       { label: "Mapa do Tesouro", url: "https://go.hotmart.com/Q104946299G?dp=1" },
@@ -23,7 +29,9 @@ const stages = [
     name: "O Broto",
     title: "Crescimento com nossas licenciadas",
     text: "O broto representa o cuidado contínuo. Nossas licenciadas oferecem grupos e encontros presenciais para que sua jornada cresça de forma firme, acolhida e em comunidade.",
-    image: sproutImg,
+    image: sproutImg.url,
+    smallImage: sproutImgSmall.url,
+    imageAlt: "Broto com duas folhas sobre o solo, sob luz de janela",
     links: [
       { label: "Ver Licenciadas", url: "https://presencialliz.lovable.app/" },
       { label: "Inscrição Presencial", url: "https://docs.google.com/forms/d/e/1FAIpQLScEuGz_1-IFy9xq1CuHUY0-dwRq2csJrf-9Foh3I_DhQlB1-w/viewform" },
@@ -33,7 +41,9 @@ const stages = [
     name: "A Árvore",
     title: "Psicogenealogia para Todos",
     text: "Você se torna árvore: enraizada e com copa generosa. Aprofunde-se na Psicogenealogia e acesse os guias da Editora Liz.",
-    image: treeImg,
+    image: treeImg.url,
+    smallImage: treeImgSmall.url,
+    imageAlt: "Árvore com raízes sobre o solo, iluminada pela janela",
     links: [
       { label: "Psicogenealogia", url: "https://psicogenealogializ.lovable.app/" },
       { label: "Editora Liz", url: "https://editoraliz.lovable.app/#guia" },
@@ -43,7 +53,9 @@ const stages = [
     name: "A Floresta",
     title: "Maestria e formação profissional",
     text: "A floresta é a comunidade de profissionais formados que atendem, ensinam e cuidam. Aqui você se forma como terapeuta e integra a rede de atendimento LKB.",
-    image: forestImg,
+    image: forestImg.url,
+    smallImage: forestImgSmall.url,
+    imageAlt: "Conjunto de plantas sobre o solo, unido por um fio dourado",
     links: [
       { label: "Formação 2027", url: formation2027.information },
       { label: "Atendimento LKB", url: "https://atendimentolkb.lovable.app" },
@@ -118,7 +130,13 @@ export const Journey = () => {
                 <img
                   key={stage.name}
                   src={stage.image}
-                  alt={`Imagem da etapa ${stage.name}`}
+                  srcSet={`${stage.smallImage} 480w, ${stage.image} 960w`}
+                  sizes="(min-width: 1280px) 345px, (min-width: 1024px) 27vw, (min-width: 768px) 43vw, calc(100vw - 48px)"
+                  width={960}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
+                  alt={stage.imageAlt}
                   onError={handleImageError}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
