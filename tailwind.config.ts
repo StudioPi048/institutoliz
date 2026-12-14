@@ -18,6 +18,9 @@ export default {
         body: ['"Public Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
+        "congress-jade": "hsl(var(--congress-jade))",
+        "congress-copper": "hsl(var(--congress-copper))",
+        "congress-ivory": "hsl(var(--congress-ivory))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

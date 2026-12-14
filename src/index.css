@@ -38,6 +38,9 @@
     --radius: 0.75rem;
     --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
     --liz-header-height: 160px;
+    --congress-jade: 163 42% 10%;
+    --congress-copper: 23 45% 65%;
+    --congress-ivory: 40 36% 91%;
   }
 
   * {
@@ -52,7 +55,7 @@
   body {
     @apply bg-background text-foreground font-body antialiased;
     margin: 0;
-    min-width: 320px;
+    min-width: 0;
     background: hsl(var(--background));
   }
 

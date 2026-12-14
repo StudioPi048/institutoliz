@@ -10,7 +10,7 @@ describe("Formação 2027 e destinos públicos", () => {
   it("apresenta a formação antes dos demais destaques", () => {
     const { container } = render(<Index />);
     const formation = container.querySelector("#formacao-2027");
-    const congress = container.querySelector("#congresso-2026");
+    const congress = container.querySelector("#congresso-2027");
     expect(formation).not.toBeNull();
     expect(congress).not.toBeNull();
     if (!formation || !congress) throw new Error("Seções ausentes");
@@ -39,7 +39,7 @@ describe("Formação 2027 e destinos públicos", () => {
 
   it("preserva as âncoras antigas e conecta o diretório aos cursos", () => {
     const { container } = render(<Index />);
-    for (const id of ["top", "bio", "jornada", "ecossistema", "congresso-2026", "cursos"]) {
+    for (const id of ["top", "bio", "jornada", "ecossistema", "congresso-2027", "cursos"]) {
       expect(container.querySelector(`#${id}`)).not.toBeNull();
     }
     expect(container.querySelector('#ecossistema a[href="#cursos"]')).not.toBeNull();
@@ -77,11 +77,10 @@ describe("Formação 2027 e destinos públicos", () => {
     expect(container.querySelector('a[href*="hubliz.lovable.app"]')).toBeNull();
   });
 
-  it("mantém os outros cursos, o congresso histórico e contatos", () => {
+  it("mantém os outros cursos e contatos", () => {
     const { container } = render(<Index />);
     for (const url of [
       "https://hotmart.com/pt-br/marketplace/produtos/psicogenealogia-basica/O97660733Q",
-      "https://congressoiii.lovable.app",
       "https://chat.whatsapp.com/J2xsMF9nqQTBKw1pc28uxG",
       "https://www.instagram.com/psicogenealogia.liz",
       "mailto:gestao@iliz.com.br",
@@ -89,5 +88,14 @@ describe("Formação 2027 e destinos públicos", () => {
       expect(container.querySelector(`a[href="${url}"]`)).not.toBeNull();
     }
     expect(container.querySelectorAll('#cursos a[href^="https://wa.me/5544991318081"]')).toHaveLength(2);
+  });
+
+  it("substitui o congresso antigo pelo destino oficial de 2027", () => {
+    const { container, getByRole } = render(<Index />);
+    expect(getByRole("link", { name: "Conhecer o Congresso 2027" })).toHaveAttribute("href", "https://congresso-entrelacos-2027.lovable.app/");
+    expect(container.querySelector("#congresso-2026")).toBeNull();
+    expect(container.querySelector('a[href*="congressoiii"]')).toBeNull();
+    expect(container.textContent).not.toMatch(/Tempus|Congresso III|novembro de 2026/i);
+    expect(container.querySelector('img[src*="congresso-tempus"]')).toBeNull();
   });
 });
